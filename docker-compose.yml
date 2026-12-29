@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: abyss-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: abyss
+      POSTGRES_USER: abyss
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-abyss_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - abyss_pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U abyss -d abyss"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: abyss-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://abyss:${POSTGRES_PASSWORD:-abyss_dev_password}@db:5432/abyss
+      APP_ENV: production
+      CORS_ORIGINS: http://localhost:5173,http://localhost:80,http://127.0.0.1:5173
+      ENABLE_OPEN_METEO: ${ENABLE_OPEN_METEO:-true}
+      COPERNICUS_USERNAME: ${COPERNICUS_USERNAME:-}
+      COPERNICUS_PASSWORD: ${COPERNICUS_PASSWORD:-}
+      NASA_EARTHDATA_TOKEN: ${NASA_EARTHDATA_TOKEN:-}
+      SENSOR_INGEST_API_KEY: ${SENSOR_INGEST_API_KEY:-abyss-demo-sensor-key}
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: abyss-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  abyss_pgdata:

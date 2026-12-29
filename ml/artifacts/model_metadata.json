@@ -1,0 +1,251 @@
+{
+  "version": "1.0.0",
+  "trained_at": "2026-12-29T06:57:00.966982+00:00",
+  "dataset_disclosure": "SYNTHETIC DEMONSTRATION DATASET: Generated from physically motivated Gulf of Mannar seasonal cycles (post-monsoon Sept\u2013Nov warm-stratified blooms, tidal flushing, diurnal photosynthesis/respiration, and temperature-dependent DO saturation). Metrics reflect held-out chronological synthetic test performance and do NOT claim real-world sensor accuracy.",
+  "split_strategy": "Chronological 70/15/15 by UTC timestamp (zero future leakage)",
+  "rows": {
+    "train": 9930,
+    "val": 2130,
+    "test": 2124
+  },
+  "features": [
+    "dissolved_oxygen",
+    "temperature_c",
+    "salinity_psu",
+    "ph",
+    "chlorophyll_ug_l",
+    "turbidity_ntu",
+    "depth_m",
+    "current_speed_ms",
+    "wind_speed_ms",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "do_lag_1h",
+    "do_lag_3h",
+    "do_lag_6h",
+    "do_lag_12h",
+    "do_roll_mean_6h",
+    "do_roll_std_6h",
+    "do_roll_mean_24h",
+    "chl_roll_mean_12h",
+    "temp_roll_mean_12h",
+    "do_trend_3h"
+  ],
+  "horizons": {
+    "6": {
+      "residual_std": 0.5973,
+      "feature_importance": {
+        "chlorophyll_ug_l": 0.4999,
+        "chl_roll_mean_12h": 0.2956,
+        "dissolved_oxygen": 0.1594,
+        "hour_sin": 0.0057,
+        "wind_speed_ms": 0.005,
+        "do_lag_6h": 0.0048,
+        "hour_cos": 0.0044,
+        "do_lag_1h": 0.0039,
+        "temp_roll_mean_12h": 0.0038,
+        "turbidity_ntu": 0.0029,
+        "depth_m": 0.0026,
+        "do_roll_mean_6h": 0.0025
+      },
+      "models": {
+        "persistence": {
+          "model_name": "Persistence Baseline",
+          "algorithm": "Naive y(t+h) = y(t)",
+          "regression": {
+            "mae": 0.337,
+            "rmse": 0.5611,
+            "r2": 0.8448
+          },
+          "classification": null
+        },
+        "linear_regression": {
+          "model_name": "Ridge Linear Regression",
+          "algorithm": "Ridge / LogisticRegression",
+          "regression": {
+            "mae": 0.2764,
+            "rmse": 0.3554,
+            "r2": 0.9377
+          },
+          "classification": {
+            "precision": 0.9982,
+            "recall": 0.9623,
+            "f1": 0.9799
+          }
+        },
+        "random_forest": {
+          "model_name": "Random Forest",
+          "algorithm": "RandomForestRegressor / Classifier",
+          "regression": {
+            "mae": 0.4856,
+            "rmse": 0.6773,
+            "r2": 0.7737
+          },
+          "classification": {
+            "precision": 0.9824,
+            "recall": 0.9716,
+            "f1": 0.9769
+          }
+        },
+        "xgboost": {
+          "model_name": "XGBoost Forecaster",
+          "algorithm": "XGBRegressor / XGBClassifier",
+          "regression": {
+            "mae": 0.5264,
+            "rmse": 0.7239,
+            "r2": 0.7416
+          },
+          "classification": {
+            "precision": 0.9934,
+            "recall": 0.9634,
+            "f1": 0.9782
+          }
+        }
+      }
+    },
+    "12": {
+      "residual_std": 0.5246,
+      "feature_importance": {
+        "chlorophyll_ug_l": 0.4365,
+        "chl_roll_mean_12h": 0.3913,
+        "dissolved_oxygen": 0.07,
+        "turbidity_ntu": 0.0273,
+        "do_lag_1h": 0.0211,
+        "do_lag_12h": 0.009,
+        "temperature_c": 0.0081,
+        "wind_speed_ms": 0.0071,
+        "depth_m": 0.0042,
+        "hour_cos": 0.0035,
+        "doy_sin": 0.0028,
+        "do_roll_std_6h": 0.0027
+      },
+      "models": {
+        "persistence": {
+          "model_name": "Persistence Baseline",
+          "algorithm": "Naive y(t+h) = y(t)",
+          "regression": {
+            "mae": 0.4231,
+            "rmse": 0.6764,
+            "r2": 0.7823
+          },
+          "classification": null
+        },
+        "linear_regression": {
+          "model_name": "Ridge Linear Regression",
+          "algorithm": "Ridge / LogisticRegression",
+          "regression": {
+            "mae": 0.2946,
+            "rmse": 0.3803,
+            "r2": 0.9312
+          },
+          "classification": {
+            "precision": 1.0,
+            "recall": 0.9347,
+            "f1": 0.9663
+          }
+        },
+        "random_forest": {
+          "model_name": "Random Forest",
+          "algorithm": "RandomForestRegressor / Classifier",
+          "regression": {
+            "mae": 0.4725,
+            "rmse": 0.5888,
+            "r2": 0.835
+          },
+          "classification": {
+            "precision": 0.9873,
+            "recall": 0.96,
+            "f1": 0.9735
+          }
+        },
+        "xgboost": {
+          "model_name": "XGBoost Forecaster",
+          "algorithm": "XGBRegressor / XGBClassifier",
+          "regression": {
+            "mae": 0.457,
+            "rmse": 0.5588,
+            "r2": 0.8514
+          },
+          "classification": {
+            "precision": 0.9701,
+            "recall": 0.9729,
+            "f1": 0.9715
+          }
+        }
+      }
+    },
+    "24": {
+      "residual_std": 0.8313,
+      "feature_importance": {
+        "chlorophyll_ug_l": 0.3878,
+        "dissolved_oxygen": 0.2918,
+        "do_lag_1h": 0.2573,
+        "doy_sin": 0.0095,
+        "do_lag_12h": 0.0066,
+        "chl_roll_mean_12h": 0.0065,
+        "do_roll_mean_24h": 0.0063,
+        "doy_cos": 0.0059,
+        "do_roll_mean_6h": 0.0056,
+        "salinity_psu": 0.0035,
+        "temp_roll_mean_12h": 0.0029,
+        "turbidity_ntu": 0.0023
+      },
+      "models": {
+        "persistence": {
+          "model_name": "Persistence Baseline",
+          "algorithm": "Naive y(t+h) = y(t)",
+          "regression": {
+            "mae": 0.4166,
+            "rmse": 0.6773,
+            "r2": 0.812
+          },
+          "classification": null
+        },
+        "linear_regression": {
+          "model_name": "Ridge Linear Regression",
+          "algorithm": "Ridge / LogisticRegression",
+          "regression": {
+            "mae": 0.3465,
+            "rmse": 0.4549,
+            "r2": 0.9152
+          },
+          "classification": {
+            "precision": 0.9993,
+            "recall": 0.8948,
+            "f1": 0.9442
+          }
+        },
+        "random_forest": {
+          "model_name": "Random Forest",
+          "algorithm": "RandomForestRegressor / Classifier",
+          "regression": {
+            "mae": 0.5823,
+            "rmse": 0.7581,
+            "r2": 0.7645
+          },
+          "classification": {
+            "precision": 0.9396,
+            "recall": 0.9556,
+            "f1": 0.9476
+          }
+        },
+        "xgboost": {
+          "model_name": "XGBoost Forecaster",
+          "algorithm": "XGBRegressor / XGBClassifier",
+          "regression": {
+            "mae": 0.6003,
+            "rmse": 0.9195,
+            "r2": 0.6535
+          },
+          "classification": {
+            "precision": 0.8807,
+            "recall": 0.9872,
+            "f1": 0.9309
+          }
+        }
+      }
+    }
+  }
+}
